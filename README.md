@@ -1,48 +1,56 @@
-# Özdemir Blog
+# Özdemir Blog - Backend
 
-Blog uygulaması - React frontend ve Node.js backend.
+Node.js Express backend API for the blog application.
 
-## Gereksinimler
+## 📚 Tech Stack
 
-- Node.js (v16+)
-- MySQL Server
-- AWS S3 (opsiyonel)
+- Node.js & Express
+- MySQL Database
+- AWS S3 (Image Storage)
+- Multer & Multer-S3
 
-## Kurulum
+## 🚀 Setup
 
-### Backend
 ```bash
-cd backend
 npm install
+```
+
+## 🔧 Environment Variables
+
+Create a `.env` file:
+
+```
+PORT=5001
+NODE_ENV=development
+DB_HOST=localhost
+DB_USER=root
+DB_PASSWORD=your_password
+DB_NAME=ozdemir_blog
+AWS_ACCESS_KEY_ID=your_aws_key
+AWS_SECRET_ACCESS_KEY=your_aws_secret
+AWS_REGION=eu-north-1
+AWS_S3_BUCKET_NAME=ozdemir-blog-files
+FRONTEND_URL=http://localhost:3000
+```
+
+## 🏃 Run
+
+```bash
 npm run dev
 ```
 
-### Frontend
-```bash
-cd frontend
-npm install
-npm start
-```
-
-## 📚 Teknolojiler
-
-- **Frontend**: React, TypeScript, Axios
-- **Backend**: Node.js, Express
-- **Database**: MySQL (MySQL Workbench ile yönetim)
-- **Storage**: AWS S3
-- **Deployment**: Docker, Heroku, Vercel, AWS
+Server runs on `http://localhost:5001`
 
 ## 📖 API Endpoints
 
-- `GET /api/posts` - Tüm blog yazılarını getir
-- `GET /api/posts/:id` - Belirli bir yazıyı getir
-- `POST /api/posts` - Yeni yazı oluştur (admin)
-- `PUT /api/posts/:id` - Yazı güncelle (admin)
-- `DELETE /api/posts/:id` - Yazı sil (admin)
-- `POST /api/upload` - Fotoğraf yükle (S3'e)
+- `GET /api/posts` - Get all posts
+- `GET /api/posts/:id` - Get single post
+- `POST /api/posts` - Create post
+- `PUT /api/posts/:id` - Update post
+- `DELETE /api/posts/:id` - Delete post
+- `POST /api/upload/image` - Upload image to S3
+- `GET /api/health` - Health check
 
-## 🔧 Development
+## 🚢 Deployment
 
-Backend portu: `5001`
-Frontend portu: `3000`
-
+See deployment guide for Railway/Render/Heroku instructions.
